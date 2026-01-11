@@ -1,0 +1,67 @@
+MATHEMATICAL FORMULATION FOR MAXIMUM LIKELIHOOD ESTIMATION
+
+Maximum Likelihood Estimation is a statistical method used to estimate the parameters of a probability distribution by maximizing the likelihood of observed data. In this project, we focus on the Gaussian (Normal) distribution and later compare it with the Laplace distribution to study robustness.
+
+Let the observed data be denoted as:
+
+x = {x₁, x₂, x₃, ..., xₙ}
+
+We assume that the data points are independently and identically distributed (i.i.d.). This assumption allows us to express the joint likelihood as the product of individual probabilities.
+
+Gaussian Probability Density Function
+
+The Gaussian probability density function is defined as:
+
+p(x | μ, σ) = (1 / (√(2π)σ)) · exp(−(x − μ)² / (2σ²))
+
+Here, μ represents the mean of the distribution and σ represents the standard deviation. The goal of MLE is to find the values of μ and σ that maximize the likelihood of observing the given data.
+
+Likelihood Function
+
+The likelihood function for the entire dataset is given by:
+
+L(μ, σ | x) = ∏ᵢ p(xᵢ | μ, σ)
+
+Directly maximizing this product is computationally difficult, especially for large datasets. Therefore, we take the logarithm of the likelihood, which does not change the location of the maximum but simplifies the mathematics.
+
+Log-Likelihood Function
+
+The log-likelihood function for the Gaussian distribution becomes:
+
+ℓ(μ, σ) = −(n / 2) log(2π) − n log(σ) − (1 / (2σ²)) Σᵢ (xᵢ − μ)²
+
+This equation clearly separates constant terms, variance-dependent terms, and data-dependent terms. Maximizing this function gives the MLE estimates for μ and σ.
+
+Closed-Form Interpretation
+
+By taking partial derivatives of the log-likelihood with respect to μ and σ and setting them to zero, we obtain:
+
+μ̂ = (1 / n) Σᵢ xᵢ
+
+σ̂² = (1 / n) Σᵢ (xᵢ − μ̂)²
+
+These results show that Gaussian MLE estimates the mean as the sample average and the variance as the biased sample variance. This explains why Gaussian MLE is sensitive to outliers, as squared deviations heavily penalize extreme values.
+
+Gradient-Based Optimization
+
+Instead of directly using the closed-form solution, this project also implements gradient-based optimization. The gradients of the log-likelihood are:
+
+∂ℓ / ∂μ = (1 / σ²) Σᵢ (xᵢ − μ)
+
+∂ℓ / ∂σ = −(n / σ) + (1 / σ³) Σᵢ (xᵢ − μ)²
+
+These gradients guide the iterative update of parameters toward higher likelihood values. This approach connects MLE with optimization techniques widely used in machine learning.
+
+Laplace Distribution and Robust MLE
+
+To address the sensitivity of Gaussian MLE, the Laplace distribution is also considered. Its probability density function is:
+
+p(x | μ, b) = (1 / (2b)) · exp(−|x − μ| / b)
+
+For Laplace MLE, the optimal location parameter μ̂ is the median of the data, and the scale parameter b̂ is the mean absolute deviation:
+
+μ̂ = median(x)
+
+b̂ = (1 / n) Σᵢ |xᵢ − μ̂|
+
+This formulation reduces the influence of outliers because deviations grow linearly rather than quadratically.
